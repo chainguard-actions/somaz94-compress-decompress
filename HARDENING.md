@@ -4,7 +4,7 @@
 
 > This file was generated automatically by the hardening agent.
 
-**Policy SHA:** `d636be7e43ef829af6e853da6b3c7566db9f72fe`
+**Policy SHA:** `374911c4be584df24e6da57af2d990570ef0f859`
 
 **Test Policy SHA:** `843adf9e4b8f85d0c08b27b9d0b09dd094b54702`
 
@@ -16,11 +16,11 @@ Action **somaz94--compress-decompress/v1.15.2** was hardened automatically. 1 fi
 
 ### unpinned-uses (severity: high)
 
-The action.yml uses a Docker image reference with a mutable version tag instead of an immutable SHA256 digest. The image `docker://ghcr.io/somaz94/compress-decompress:v1.15.2` uses the tag `v1.15.2`, which can be silently replaced with different (potentially malicious) content. It should be pinned to a specific SHA256 digest, e.g. `docker://ghcr.io/somaz94/compress-decompress@sha256:<64-hex-char-digest> # v1.15.2`.
+The Docker action's runs.image points to a mutable tag, not a SHA256 digest: `image: docker://ghcr.io/somaz94/compress-decompress:v1.15.2`. Anyone who can push to that tag can change the image consumers run. Pin it by digest, e.g. `docker://ghcr.io/somaz94/compress-decompress@sha256:<digest> # v1.15.2`.
 
 Locations:
 
-- `action.yml:96`
+- `action.yml:104`
 
 ## Iteration Notes
 
@@ -30,5 +30,5 @@ Locations:
 
 **Notes:**
 
-Pinned the Docker image reference in action.yml from `docker://ghcr.io/somaz94/compress-decompress:v1.15.2` to `docker://ghcr.io/somaz94/compress-decompress:v1.15.2@sha256:279040fffadd8c702c26bd31d07cd4fb34345c03ce2380a4f4ccb1ea1b1445e1`. The `docker://` scheme and tag are preserved; the SHA256 digest makes the reference immutable.
+Pinned runs.image to docker://ghcr.io/somaz94/compress-decompress:v1.15.2@sha256:279040fffadd8c702c26bd31d07cd4fb34345c03ce2380a4f4ccb1ea1b1445e1, keeping the docker:// scheme and tag inline.
 
